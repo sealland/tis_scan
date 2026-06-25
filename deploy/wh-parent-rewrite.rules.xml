@@ -1,0 +1,15 @@
+<!--
+  Paste inside <rules> in D:\httpdoc\wh\web.config (IIS site name: "wh").
+  Use when /tis-scan/api/* returns StaticFile 404 despite correct app physical path.
+
+  Requires: URL Rewrite module + ARR "Enable proxy" at server level.
+-->
+<rule name="TisScanApi" stopProcessing="true">
+  <match url="^tis-scan/api(?:/(.*))?$" />
+  <action type="Rewrite" url="http://127.0.0.1:5057/api/{R:1}" appendQueryString="true" />
+</rule>
+
+<rule name="TisScanUploads" stopProcessing="true">
+  <match url="^tis-scan/uploads(?:/(.*))?$" />
+  <action type="Rewrite" url="http://127.0.0.1:5057/uploads/{R:1}" appendQueryString="true" />
+</rule>
